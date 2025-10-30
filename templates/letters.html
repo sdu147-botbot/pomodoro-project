@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>편지</title></head>
+<body>
+  <h2>편지</h2>
+
+  <form method="post" action="/letters">
+    <textarea name="content" rows="4" cols="40" placeholder="편지를 작성하세요"></textarea><br>
+    <button type="submit">전송</button>
+  </form>
+
+  <h3>최근 편지</h3>
+  <ul>
+    {% for l in letters %}
+      <li><strong>{{ l['sender'] or '익명' }}</strong> ({{ l['created_at'] }}) : {{ l['content'] }}</li>
+    {% else %}
+      <li>아직 작성된 편지가 없습니다.</li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="/">뒤로</a></p>
+</body>
+</html>

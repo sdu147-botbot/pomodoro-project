@@ -1,0 +1,4 @@
+body { font-family: Arial, sans-serif; padding: 20px; }
+#timerBox { margin-top: 20px; }
+#timerDisplay { font-size: 2rem; margin-bottom: 10px; }
+button { padding: 8px 12px; margin-right: 6px; }

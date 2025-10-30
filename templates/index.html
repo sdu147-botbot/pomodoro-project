@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>뽀모도로</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>뽀모도로 타이머</h1>
+    {% if user %}
+      <p>안녕하세요, {{ user }}님 | <a href="/logout">로그아웃</a> | <a href="/letters">편지</a></p>
+    {% else %}
+      <p><a href="/register">회원가입</a> | <a href="/login">로그인</a></p>
+    {% endif %}
+  </header>
+
+  <main>
+    <div id="timerBox">
+      <div id="timerDisplay">25:00</div>
+      <button id="startBtn">시작</button>
+      <button id="stopBtn">정지</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+  </main>
+</body>
+</html>
